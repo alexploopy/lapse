@@ -1,0 +1,40 @@
+name: "Lapse — agent race detector"
+description: "Detect side-effect race conditions in AI-agent tool-call traces (SARIF + CI gate)."
+inputs:
+  trace:
+    description: "Path to the recorded agent trace JSON to analyze."
+    required: true
+  python-version:
+    description: "Python version to run Lapse with."
+    required: false
+    default: "3.11"
+  fail-on:
+    description: "Minimum severity that fails the build (none|low|medium|high)."
+    required: false
+    default: "low"
+  baseline:
+    description: "Path to a Lapse baseline JSON of accepted races (optional)."
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install Lapse
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+    - name: Run Lapse (SARIF)
+      shell: bash
+      run: lapse report "${{ inputs.trace }}" --format sarif > lapse.sarif
+    - name: Upload SARIF
+      if: always()
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: lapse.sarif
+    - name: Gate on detected races
+      shell: bash
+      run: |
+        BL="${{ inputs.baseline }}"
+        lapse report "${{ inputs.trace }}" --fail-on "${{ inputs.fail-on }}" ${BL:+--baseline "$BL"}

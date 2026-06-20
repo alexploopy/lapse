@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+venv/
+
+# Secrets — never commit
+.env
+.env.*
+*.env
+
+# Runtime output (lapse writes traces here)
+.lapse/
+
+# OS
+.DS_Store

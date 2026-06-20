@@ -1,0 +1,23 @@
+{
+  "prompt": "Make two deposits to account 1 at the same time: $10 and $20. Issue BOTH deposit tool calls together in one step.",
+  "decisions": [
+    [
+      {
+        "name": "deposit",
+        "args": {
+          "account": 1,
+          "amount": 10
+        },
+        "id": "b216c4cea"
+      },
+      {
+        "name": "deposit",
+        "args": {
+          "account": 1,
+          "amount": 20
+        },
+        "id": "76fec7f0a"
+      }
+    ]
+  ]
+}

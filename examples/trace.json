@@ -1,0 +1,70 @@
+{
+  "events": [
+    {
+      "id": "a",
+      "tool_name": "deposit",
+      "args": {
+        "account": 1,
+        "amount": 10
+      },
+      "result": null,
+      "error": null,
+      "t_start": 0.0,
+      "t_end": 0.0,
+      "agent_id": "main",
+      "parent_id": "turn",
+      "spawn_site": null,
+      "retry_of": null,
+      "idempotency_key": null,
+      "turn": 0,
+      "branch": null,
+      "accesses": [
+        {
+          "resource_id": "tool://deposit/1",
+          "op": "read",
+          "provenance": "heuristic",
+          "commutative": false
+        },
+        {
+          "resource_id": "tool://deposit/1",
+          "op": "write",
+          "provenance": "heuristic",
+          "commutative": false
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "tool_name": "deposit",
+      "args": {
+        "account": 1,
+        "amount": 20
+      },
+      "result": null,
+      "error": null,
+      "t_start": 0.0,
+      "t_end": 0.0,
+      "agent_id": "main",
+      "parent_id": "turn",
+      "spawn_site": null,
+      "retry_of": null,
+      "idempotency_key": null,
+      "turn": 0,
+      "branch": null,
+      "accesses": [
+        {
+          "resource_id": "tool://deposit/1",
+          "op": "read",
+          "provenance": "heuristic",
+          "commutative": false
+        },
+        {
+          "resource_id": "tool://deposit/1",
+          "op": "write",
+          "provenance": "heuristic",
+          "commutative": false
+        }
+      ]
+    }
+  ]
+}

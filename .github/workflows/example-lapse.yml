@@ -1,0 +1,14 @@
+name: lapse
+on: [push, pull_request]
+jobs:
+  race-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lapse race check
+        uses: ./
+        with:
+          trace: examples/trace.json
+          # Demo trace contains a race by design — report it (and upload SARIF)
+          # without failing this example workflow. Set to low/medium/high to gate.
+          fail-on: none
